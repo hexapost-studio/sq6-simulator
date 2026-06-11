@@ -137,8 +137,22 @@ public/
     ├── sq6-angle-droit.jpg
     ├── sq6-touchscreen-fx.jpg
     └── sq6-plan-surface.png
+docs/
+├── SQ_ReferenceGuide_V1.5.0_Fr.pdf   # guide opérateur complet (bible du simulateur)
+├── SQ6_SpecSheet.pdf                  # fiche produit résumée
+└── SQ6_TechnicalDatasheet.pdf         # spécifications techniques détaillées
 ```
 
 ---
 
-*Référence officielle : SQ Reference Guide V1.5.0 Fr — Allen & Heath*
+## Documentation officielle
+
+| Document | Description | Usage |
+|----------|-------------|-------|
+| [`SQ_ReferenceGuide_V1.5.0_Fr.pdf`](docs/SQ_ReferenceGuide_V1.5.0_Fr.pdf) | Guide opérateur complet en français | Référence de tous les modules de formation |
+| [`SQ6_SpecSheet.pdf`](docs/SQ6_SpecSheet.pdf) | Fiche produit — résumé des specs | Vue d'ensemble rapide |
+| [`SQ6_TechnicalDatasheet.pdf`](docs/SQ6_TechnicalDatasheet.pdf) | Datasheet technique | Specs audio, E/S, latence, DSP |
+
+---
+
+*Documentation officielle fournie par Allen & Heath. Simulateur à but pédagogique uniquement.*
