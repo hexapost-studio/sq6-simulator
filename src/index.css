@@ -1,0 +1,11 @@
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #0e1012;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  width: 100%;
+}
