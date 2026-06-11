@@ -53,88 +53,120 @@ export default function App() {
     <div style={{
       minHeight: "100vh",
       background: DARK,
-      display: "flex",
-      flexDirection: "column",
-      alignItems: "center",
-      justifyContent: "center",
       fontFamily: "'Segoe UI', system-ui, sans-serif",
-      padding: "40px 20px",
     }}>
-      <div style={{ textAlign: "center", marginBottom: 48 }}>
+      {/* Hero — photo réelle de la console */}
+      <div style={{
+        position: "relative",
+        height: 340,
+        overflow: "hidden",
+        borderBottom: `1px solid #1e2226`,
+      }}>
+        <img
+          src="/images/sq6-angle-gauche.jpg"
+          alt="Allen & Heath SQ-6"
+          style={{
+            position: "absolute", inset: 0, width: "100%", height: "100%",
+            objectFit: "cover", objectPosition: "center 30%",
+            filter: "brightness(0.45)",
+          }}
+        />
         <div style={{
-          fontSize: 13,
-          letterSpacing: 4,
-          color: ACC,
-          textTransform: "uppercase",
-          marginBottom: 12,
-          fontWeight: 600,
+          position: "absolute", inset: 0,
+          background: "linear-gradient(to bottom, transparent 40%, #0e1012 100%)",
+        }} />
+        <div style={{
+          position: "absolute", bottom: 0, left: 0, right: 0,
+          padding: "0 48px 36px",
         }}>
-          Allen &amp; Heath
+          <div style={{ fontSize: 11, letterSpacing: 5, color: ACC, textTransform: "uppercase", marginBottom: 8, fontWeight: 600 }}>
+            Allen &amp; Heath
+          </div>
+          <h1 style={{ margin: 0, fontSize: 42, fontWeight: 800, color: "#f1f3f5", letterSpacing: -1.5, lineHeight: 1 }}>
+            SQ-6 Simulateur
+          </h1>
+          <p style={{ marginTop: 10, color: "#9ca3af", fontSize: 14, maxWidth: 520, lineHeight: 1.5 }}>
+            Apprendre la SQ-6 en profondeur — puis transposer ces connaissances
+            sur n'importe quelle table numérique.
+          </p>
         </div>
-        <h1 style={{
-          margin: 0,
-          fontSize: 36,
-          fontWeight: 700,
-          color: "#e8eaec",
-          letterSpacing: -1,
+      </div>
+
+      {/* Cards de navigation */}
+      <div style={{ padding: "40px 48px 60px", display: "flex", flexDirection: "column", alignItems: "center" }}>
+        <div style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
+          gap: 14,
+          maxWidth: 860,
+          width: "100%",
         }}>
-          SQ-6 Simulateur
-        </h1>
-        <p style={{
-          marginTop: 12,
-          color: "#6b7280",
-          fontSize: 15,
-          maxWidth: 480,
-        }}>
-          Outil de formation interactif pour la console de mixage numérique SQ-6.
-          Choisissez un mode ci-dessous.
+          {MODES.map((m) => (
+            <button
+              key={m.id}
+              onClick={() => setMode(m.id)}
+              style={{
+                background: "#141517",
+                border: `1px solid #2a2d31`,
+                borderRadius: 10,
+                padding: "22px 18px",
+                cursor: "pointer",
+                textAlign: "left",
+                transition: "border-color 0.15s, background 0.15s",
+                outline: "none",
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.borderColor = ACC;
+                e.currentTarget.style.background = "#1a1d20";
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.borderColor = "#2a2d31";
+                e.currentTarget.style.background = "#141517";
+              }}
+            >
+              <div style={{ fontSize: 26, marginBottom: 10 }}>{m.icon}</div>
+              <div style={{ fontSize: 15, fontWeight: 600, color: "#e8eaec", marginBottom: 5 }}>
+                {m.label}
+              </div>
+              <div style={{ fontSize: 12, color: "#6b7280", lineHeight: 1.5 }}>
+                {m.sub}
+              </div>
+            </button>
+          ))}
+        </div>
+
+        {/* Plan de surface */}
+        <div style={{ maxWidth: 860, width: "100%", marginTop: 40 }}>
+          <div style={{ fontSize: 11, letterSpacing: 2, color: "#4b5563", textTransform: "uppercase", marginBottom: 14, fontWeight: 600 }}>
+            Plan de surface — SQ-6
+          </div>
+          <img
+            src="/images/sq6-plan-surface.png"
+            alt="Plan technique surface Allen & Heath SQ-6"
+            style={{
+              width: "100%", borderRadius: 8,
+              border: "1px solid #1e2226",
+              filter: "brightness(0.9) contrast(1.05)",
+            }}
+          />
+          <div style={{ display: "flex", gap: 40, marginTop: 20 }}>
+            <img
+              src="/images/sq6-angle-droit.jpg"
+              alt="SQ-6 côté Mix Select"
+              style={{ width: "48%", borderRadius: 8, border: "1px solid #1e2226" }}
+            />
+            <img
+              src="/images/sq6-touchscreen-fx.jpg"
+              alt="Écran tactile SQ-6 — onglet FX"
+              style={{ width: "48%", borderRadius: 8, border: "1px solid #1e2226" }}
+            />
+          </div>
+        </div>
+
+        <p style={{ marginTop: 32, fontSize: 11, color: "#374151" }}>
+          Référence : SQ Reference Guide V1.5.0 Fr · Allen &amp; Heath
         </p>
       </div>
-
-      <div style={{
-        display: "grid",
-        gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
-        gap: 16,
-        maxWidth: 680,
-        width: "100%",
-      }}>
-        {MODES.map((m) => (
-          <button
-            key={m.id}
-            onClick={() => setMode(m.id)}
-            style={{
-              background: "#141517",
-              border: `1px solid #2a2d31`,
-              borderRadius: 10,
-              padding: "24px 20px",
-              cursor: "pointer",
-              textAlign: "left",
-              transition: "border-color 0.15s, background 0.15s",
-              outline: "none",
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.borderColor = ACC;
-              e.currentTarget.style.background = "#1a1d20";
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.borderColor = "#2a2d31";
-              e.currentTarget.style.background = "#141517";
-            }}
-          >
-            <div style={{ fontSize: 28, marginBottom: 10 }}>{m.icon}</div>
-            <div style={{ fontSize: 16, fontWeight: 600, color: "#e8eaec", marginBottom: 6 }}>
-              {m.label}
-            </div>
-            <div style={{ fontSize: 12, color: "#6b7280", lineHeight: 1.5 }}>
-              {m.sub}
-            </div>
-          </button>
-        ))}
-      </div>
-
-      <p style={{ marginTop: 40, fontSize: 11, color: "#374151" }}>
-        Référence : SQ Reference Guide V1.5.0 Fr
-      </p>
     </div>
   );
 }

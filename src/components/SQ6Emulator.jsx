@@ -359,6 +359,7 @@ export default function SQ6Emulator() {
   const [muteGrp, setMuteGrp] = useState([false, false, false, false]);
   const [scenes, setScenes] = useState([{ name: "Culte dimanche", data: null }, ...Array(4).fill(0).map((_, i) => ({ name: "Scène " + (i + 2), data: null }))]);
   const [talk, setTalk] = useState(false);
+  const [showPlan, setShowPlan] = useState(false);
   const [tick, setTick] = useState(0);
   const levels = useRef(new Float32Array(48).fill(-90));
   const lr = useRef([-90, -90]);
@@ -663,6 +664,38 @@ export default function SQ6Emulator() {
   const masterV = onSends ? mixes[mixIdx].master : lrMaster;
   return (
     <div style={{ background: "#0a0b0c", minHeight: "100vh", padding: 10, fontFamily: "'Segoe UI',system-ui,sans-serif", overflowX: "auto" }}>
+      {/* Modal — plan de surface */}
+      {showPlan && (
+        <div onClick={() => setShowPlan(false)} style={{
+          position: "fixed", inset: 0, zIndex: 1000,
+          background: "rgba(0,0,0,0.88)",
+          display: "flex", alignItems: "center", justifyContent: "center",
+          padding: 24,
+        }}>
+          <div onClick={(e) => e.stopPropagation()} style={{
+            background: "#141517", borderRadius: 10, padding: 20,
+            border: `1px solid ${ACC}44`, maxWidth: 1100, width: "100%",
+            boxShadow: "0 30px 80px rgba(0,0,0,.8)",
+          }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
+              <span style={{ fontSize: 12, fontWeight: 700, color: ACC, letterSpacing: 2 }}>PLAN DE SURFACE — ALLEN &amp; HEATH SQ-6</span>
+              <button onClick={() => setShowPlan(false)} style={{
+                background: "none", border: `1px solid #2a2d31`, color: "#9ca3af",
+                borderRadius: 4, padding: "3px 12px", cursor: "pointer", fontSize: 12,
+              }}>Fermer ×</button>
+            </div>
+            <img src="/images/sq6-plan-surface.png" alt="Plan technique SQ-6"
+              style={{ width: "100%", borderRadius: 6, border: "1px solid #2a2d31" }} />
+            <div style={{ display: "flex", gap: 16, marginTop: 12 }}>
+              <img src="/images/sq6-angle-gauche.jpg" alt="SQ-6" style={{ width: "49%", borderRadius: 6 }} />
+              <img src="/images/sq6-angle-droit.jpg" alt="SQ-6 droite" style={{ width: "49%", borderRadius: 6 }} />
+            </div>
+            <div style={{ marginTop: 10, fontSize: 9, color: "#5d6770", textAlign: "center" }}>
+              Cliquez en dehors du cadre ou Fermer pour revenir au simulateur
+            </div>
+          </div>
+        </div>
+      )}
       <div style={{ minWidth: 1180, maxWidth: 1500, margin: "0 auto", background: PANEL, borderRadius: 10, border: `1px solid ${EDGE}`, boxShadow: "0 20px 60px rgba(0,0,0,.8)", overflow: "hidden" }}>
         {/* bandeau lumineux + logo */}
         <div style={{ height: 6, background: `linear-gradient(90deg,#0e6f74,${ACC},#0e6f74)`, boxShadow: `0 0 18px ${ACC}` }} />
@@ -679,6 +712,10 @@ export default function SQ6Emulator() {
                 onClick={() => setMuteGrp((m) => m.map((x, k) => k === g ? !x : x))}>
                 {["DRUMS", "CHANT", "MG 3", "MG 4"][g]}</Btn>
             ))}
+            <button onClick={() => setShowPlan(true)} style={{
+              marginLeft: 8, background: "#1b1d20", border: `1px solid ${ACC}66`, color: ACC,
+              borderRadius: 4, padding: "3px 10px", fontSize: 9, cursor: "pointer", fontWeight: 600, letterSpacing: 0.5,
+            }}>Plan surface</button>
           </div>
         </div>
 
@@ -730,6 +767,9 @@ export default function SQ6Emulator() {
                   onDouble={() => upEq(sel, eqBand, { gain: 0 })} />
                 <Knob v={invLog(ch.eq[eqBand].f, 20, 20000)} label="Freq" sub={fmtHz(ch.eq[eqBand].f)} size={34} accent="#3fd45f"
                   onChange={(v) => upEq(sel, eqBand, { f: Math.round(logMap(v, 20, 20000)) })} />
+                <Knob v={(ch.eq[eqBand].q - 0.3) / 8.7} label="Width" sub={"Q " + ch.eq[eqBand].q.toFixed(1)} size={34} accent="#3fa8e8"
+                  onChange={(v) => upEq(sel, eqBand, { q: Math.round((0.3 + v * 8.7) * 10) / 10 })}
+                  onDouble={() => upEq(sel, eqBand, { q: 1.2 })} />
                 <div style={{ display: "flex", gap: 3 }}>
                   {["LF", "LM", "HM", "HF"].map((n, i) => (
                     <Btn key={n} on={eqBand === i} litColor={ACC} w={24} h={13} fs={7} onClick={() => setEqBand(i)}>{n}</Btn>
@@ -761,9 +801,20 @@ export default function SQ6Emulator() {
             </div>
           </div>
 
-          {/* tranches */}
-          <div style={{ flex: 1, display: "flex", overflowX: "auto" }}>
-            {stripIds ? stripIds.map((i) => <Strip key={i} i={i} />) : (
+          {/* tranches — groupées par 4 comme la surface réelle */}
+          <div style={{ flex: 1, display: "flex", overflowX: "auto", gap: 0 }}>
+            {stripIds ? (
+              [0, 1, 2, 3, 4, 5].map((grp) => {
+                const start = grp * 4;
+                const ids = stripIds.slice(start, start + 4);
+                if (!ids.length) return null;
+                return (
+                  <div key={grp} style={{ display: "flex", borderLeft: grp > 0 ? `2px solid #0d0f10` : "none", paddingLeft: grp > 0 ? 3 : 0, marginLeft: grp > 0 ? 3 : 0 }}>
+                    {ids.map((i) => <Strip key={i} i={i} />)}
+                  </div>
+                );
+              })
+            ) : (
               <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", color: "#5d6770", fontSize: 11 }}>
                 Couche {["", "", "C", "D", "E", "F"][layer]} : FX returns / Mix masters / DCA — non simulée dans cette version
               </div>
